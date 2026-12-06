@@ -1,9 +1,5 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-
-const review =
-  "Two stars: the Earthrise is magnificent, but my soup floated to a stranger's table and the waiter billed it as a sharing plate, then charged me for the oxygen I spent complaining.";
-
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), review, "utf8");
+import { mkdirSync as craterMk, writeFileSync as craterWr } from "node:fs";
+const craterDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const craterText = "Three stars: the window-seat surcharge is pure theatre — the Earth hangs motionless in the Moon's sky, so my premium view was identical to every other seat's.";
+craterMk(craterDir, { recursive: true });
+craterWr(craterDir + "/entry.txt", craterText + "\n", "utf8");
