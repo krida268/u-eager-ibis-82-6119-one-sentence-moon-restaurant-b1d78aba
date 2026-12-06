@@ -1,5 +1,5 @@
-import { mkdirSync as craterMk, writeFileSync as craterWr } from "node:fs";
-const craterDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const craterText = "Three stars: the window-seat surcharge is pure theatre — the Earth hangs motionless in the Moon's sky, so my premium view was identical to every other seat's.";
-craterMk(craterDir, { recursive: true });
-craterWr(craterDir + "/entry.txt", craterText + "\n", "utf8");
+import { mkdirSync as mkDirOxy, writeFileSync as wrFileOxy } from "node:fs";
+const outDirOxy = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkDirOxy(outDirOxy, { recursive: true });
+const reviewOxy = "Two stars: oxygen was billed at $45 a minute, so I ate seven courses in eleven minutes and remember none of them.";
+wrFileOxy(`${outDirOxy}/entry.txt`, reviewOxy + "\n", "utf8");
